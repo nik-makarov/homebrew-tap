@@ -1,8 +1,8 @@
 class Cdd < Formula
   desc "Interactive directory picker with shell integration"
   homepage "https://github.com/nik-makarov/cdd"
-  url "https://github.com/nik-makarov/cdd/releases/download/v0.1.18/cdd_v0.1.18_source.tar.gz"
-  sha256 "f8ae31f564c50c38b142ce6a47f1bd60534cde01ac170efd88e91d1a592fa8ca"
+  url "https://github.com/nik-makarov/cdd/releases/download/v0.1.19/cdd_v0.1.19_source.tar.gz"
+  sha256 "e26628a030d56b1172eccfb39fdcfa7eefec1b3f99d536f2c667344cf7757a52"
   license "MIT"
 
   depends_on "go" => :build
