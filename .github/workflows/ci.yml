@@ -53,8 +53,8 @@ jobs:
           brew install --cask "$cask"
           test -x "$app/Contents/MacOS/SSHTunnelManager"
           test -f "$app/Contents/Resources/AppIcon.icns"
-          installed=$(brew list --cask --versions "$cask")
-          test "$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")" = "${installed##* }"
+          expected=$(brew info --cask --json=v2 "$cask" | jq -er '.casks[0].version')
+          test "$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")" = "$expected"
           codesign --verify --strict "$app"
           brew uninstall --cask "$cask"
           test ! -e "$app"
