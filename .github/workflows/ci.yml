@@ -33,7 +33,7 @@ jobs:
           shopt -s nullglob
           formulae=(Formula/*.rb)
           if [ "${#formulae[@]}" -eq 0 ]; then
-            printf 'Bootstrap tap: the first cdd release will add Formula/cdd.rb.\n' >> "$GITHUB_STEP_SUMMARY"
+            printf 'No formulae to check.\n' >> "$GITHUB_STEP_SUMMARY"
           fi
           for file in "${formulae[@]}"; do
             formula="nik-makarov/tap/$(basename "$file" .rb)"

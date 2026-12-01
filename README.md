@@ -1,52 +1,53 @@
-# Homebrew tap
+# nik-makarov/tap
 
-Source-built command-line tools maintained by [Nikita Makarov](https://github.com/nik-makarov).
+Homebrew formulae for cdd and SSH Tunnel Manager. Homebrew verifies each
+release archive against its SHA-256 checksum and builds the package from source.
 
-## Install cdd
+## cdd
 
-After the first [cdd release](https://github.com/nik-makarov/cdd/releases) has
-published its formula:
+Browse directories in the terminal and change into the one you select. cdd
+works with zsh and bash on macOS and Linux. Homebrew installs Go for the build.
 
 ```sh
 brew install nik-makarov/tap/cdd
-eval "$("$(brew --prefix)/bin/cdd" --init zsh)"
-cdd
 ```
 
-Add the `eval` line to `~/.zshrc` for future shells. For bash, use `--init bash`
-in `~/.bashrc`. After an upgrade, rerun the initialization line in existing shells.
-
-Homebrew builds cdd from a versioned source archive and verifies its SHA-256.
-Go is a build dependency; no Apple Developer account or binary notarization is
-required. The formula installs the executable and redistribution licenses.
+Add the following line to `~/.zshrc`. For bash, use `--init bash` in
+`~/.bashrc`. Open a new shell or run the line in your current shell, then type
+`cdd` to open the picker.
 
 ```sh
-brew update
-brew upgrade cdd
+eval "$("$(brew --prefix)/bin/cdd" --init zsh)"
 ```
 
-## Maintenance
+## SSH Tunnel Manager
 
-The [cdd repository](https://github.com/nik-makarov/cdd) owns the formula generator
-and release automation. Each successful push to its `main` branch publishes a
-version, then commits `Formula/cdd.rb` directly to this tap. Do not edit generated
-formula fields here: change the generator in cdd instead. Unrelated formulae
-and documentation in this tap are preserved.
+Manage SSH port forwards from the macOS menu bar using your existing SSH keys
+and `~/.ssh/config`. The app requires Apple Silicon, macOS 13 or later, and
+Swift 6 or later from Xcode or the Command Line Tools.
 
-This initial tap intentionally contains no formula. Push its `main` branch before
-pushing cdd's release automation. The first successful cdd release creates the
-formula after publishing its source archive. See cdd's
-[release setup](https://github.com/nik-makarov/cdd/blob/main/docs/releases.md#initial-setup)
-for the required token and push order.
+```sh
+brew install nik-makarov/tap/ssh-tunnel-manager
+open "$(brew --prefix ssh-tunnel-manager)/SSH Tunnel Manager.app"
+```
 
-GitHub Actions refreshes Homebrew and formula metadata before checking style,
-building from source, and running formula tests on macOS. This avoids using an
-outdated Go package from the runner image. Automatic refreshes remain disabled
-for subsequent commands so the explicit update runs once per job.
-An empty bootstrap tap only checks its directory structure. Hosted
-checks and publication must be verified after pushing; local preparation does
-not establish that they have run.
+## Upgrades
+
+Run `brew update`, then upgrade the package you use with `brew upgrade cdd`
+or `brew upgrade ssh-tunnel-manager`. After upgrading cdd, open a new shell or
+rerun the initialization line in your current shell.
+
+## Formula maintenance
+
+Each upstream release workflow publishes its source archive and updates its own
+file in `Formula/`. Make packaging changes in the upstream repository so the
+next release carries them forward. [cdd releases](https://github.com/nik-makarov/cdd/blob/main/docs/releases.md) · [SSH Tunnel Manager releases](https://github.com/nik-makarov/ssh-tunnel-manager-for-macos#releases)
+
+On pull requests and pushes to `main`, the tap checks the style of every
+formula, installs it from source on macOS, runs its tests, and audits it with
+`brew audit --strict --online`. [CI workflow](.github/workflows/ci.yml)
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Packaged software retains its upstream licenses.
+The tap uses the [MIT license](LICENSE). Each package is distributed under
+its upstream terms.
