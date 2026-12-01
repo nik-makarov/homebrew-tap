@@ -1,4 +1,4 @@
-name: Check formulae
+name: Check packages
 
 on:
   push:
@@ -43,3 +43,18 @@ jobs:
             brew test "$formula"
             brew audit --strict --online "$formula"
           done
+      - name: Install and remove SSH Tunnel Manager in Applications
+        if: ${{ hashFiles('Casks/ssh-tunnel-manager.rb') != '' }}
+        run: |
+          cask=nik-makarov/tap/ssh-tunnel-manager
+          app="/Applications/SSH Tunnel Manager.app"
+          brew trust --cask "$cask"
+          brew style --cask "$cask"
+          brew install --cask "$cask"
+          test -x "$app/Contents/MacOS/SSHTunnelManager"
+          test -f "$app/Contents/Resources/AppIcon.icns"
+          installed=$(brew list --cask --versions "$cask")
+          test "$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")" = "${installed##* }"
+          codesign --verify --strict "$app"
+          brew uninstall --cask "$cask"
+          test ! -e "$app"
